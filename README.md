@@ -235,6 +235,7 @@ Tools that are not orchestrators themselves, but make multi-agent systems easier
 - [Companies.sh](https://companies.sh/) - Reusable companies for AI agents: pre-built organizations that can be installed with a single command.
 - [Scalekit](https://scalekit.com) ([GitHub](https://github.com/scalekit-inc/scalekit-sdk-python), [Docs](https://docs.scalekit.com/agentkit/overview/)) - Commercial integration platform that gives agents 600+ connectors and 35,000+ tools with managed per-user credentials (OAuth 2.0, API keys, RSA key pairs and basic auth), token storage, scoped tool access and a hosted MCP server; SDKs for Python, Node, Go and Java are MIT-licensed.
 - [Orchestrator](https://zachealy1.github.io/orchestrator/) ([GitHub](https://github.com/zachealy1/orchestrator)) - MIT-licensed macOS workspace connecting Codex execution with Kanban tasks, subagent inspection, repository browsing, and local code review; public beta for macOS 15+ using the user's own supported Codex account.
+- [PACE](https://github.com/mahmoudsajjadi/pace) ([Paper](https://huggingface.co/papers/2611.17610), [Studio](https://huggingface.co/spaces/sajjadi/pace-studio)) - Apache-2.0 CLI and browser workbench for Parity-Aware Compute Evaluation of multi-agent LLM systems against compute-matched single-agent baselines across a 6D resource vector.
 
 ## Implementation Services
 
