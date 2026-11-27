@@ -1,31 +1,31 @@
 {
   "superset": {
-    "stars": 16778,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 16845,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "podium": {
     "stars": 54,
     "fetchedAt": "2026-11-26T21:14:46.153Z"
   },
   "agent-teams": {
-    "stars": 2569,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 2573,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "vibe-kanban": {
-    "stars": 28836,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 28841,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "parallel-code": {
-    "stars": 1106,
-    "fetchedAt": "2026-11-25T07:54:56.201Z"
+    "stars": 1107,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "helmor": {
     "stars": 1328,
     "fetchedAt": "2026-11-26T21:14:46.153Z"
   },
   "openhuman": {
-    "stars": 42864,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 42892,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "openswarm": {
     "stars": 826,
@@ -36,32 +36,32 @@
     "fetchedAt": "2026-11-27T07:45:50.613Z"
   },
   "paperclip": {
-    "stars": 117451,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 117576,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "crewai": {
-    "stars": 61315,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 61329,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "squad": {
     "stars": 9,
     "fetchedAt": "2026-11-22T19:17:42.215Z"
   },
   "openclaw": {
-    "stars": 395322,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 395352,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "nanoclaw": {
     "stars": 31172,
     "fetchedAt": "2026-11-27T07:45:50.613Z"
   },
   "hermes": {
-    "stars": 266477,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 266612,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "sim": {
-    "stars": 30222,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 30225,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "culture": {
     "stars": 116,
@@ -72,64 +72,64 @@
     "fetchedAt": "2026-11-25T21:27:40.908Z"
   },
   "dify": {
-    "stars": 161984,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 162025,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "flowise": {
-    "stars": 55601,
-    "fetchedAt": "2026-11-26T07:45:57.850Z"
+    "stars": 55604,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "multica": {
-    "stars": 58133,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 58197,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "orca": {
-    "stars": 141213,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 142327,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "gastown": {
-    "stars": 18914,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 18925,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "swarmclaw": {
-    "stars": 716,
-    "fetchedAt": "2026-11-26T07:45:57.850Z"
+    "stars": 715,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "agno": {
-    "stars": 43320,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 43325,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "agent-office-suite": {
     "stars": 141,
     "fetchedAt": "2026-10-31T04:58:19.583Z"
   },
   "mastra": {
-    "stars": 29850,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 29862,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "openwork": {
-    "stars": 24612,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 24617,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "sandcastle": {
-    "stars": 9302,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 9306,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "oh-my-codex": {
-    "stars": 33854,
-    "fetchedAt": "2026-11-26T21:14:46.153Z"
+    "stars": 33853,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "narranexus": {
     "stars": 91,
     "fetchedAt": "2026-11-19T20:19:31.299Z"
   },
   "fusion": {
-    "stars": 1349,
-    "fetchedAt": "2026-11-26T21:14:46.153Z"
+    "stars": 1350,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "agent-swarm": {
-    "stars": 1133,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 1136,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "agentlas-os": {
     "stars": 1407,
@@ -144,16 +144,16 @@
     "fetchedAt": "2026-11-19T20:19:31.299Z"
   },
   "orkas": {
-    "stars": 7849,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 7999,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "fractal": {
     "stars": 799,
     "fetchedAt": "2026-11-25T07:54:56.201Z"
   },
   "tempest": {
-    "stars": 201,
-    "fetchedAt": "2026-11-23T23:40:08.525Z"
+    "stars": 200,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "crewplane": {
     "stars": 56,
@@ -168,40 +168,40 @@
     "fetchedAt": "2026-11-21T18:57:25.091Z"
   },
   "ordewell": {
-    "stars": 215,
-    "fetchedAt": "2026-11-25T07:54:56.201Z"
+    "stars": 216,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "raven": {
-    "stars": 6338,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 6343,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "orbi": {
-    "stars": 262,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 263,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "scion": {
     "stars": 2143,
     "fetchedAt": "2026-11-27T07:45:50.613Z"
   },
   "openrig": {
-    "stars": 8995,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 9003,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "ccswarm": {
     "stars": 157,
     "fetchedAt": "2026-11-11T19:26:17.422Z"
   },
   "ruflo": {
-    "stars": 82519,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 82558,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "microsoft-agent-framework": {
     "stars": 14726,
     "fetchedAt": "2026-11-17T20:41:20.780Z"
   },
   "langgraph": {
-    "stars": 45497,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 45513,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "claudexor": {
     "stars": 530,
@@ -224,8 +224,8 @@
     "fetchedAt": "2026-11-23T23:40:08.525Z"
   },
   "t3-code": {
-    "stars": 81350,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 82067,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "stark-os": {
     "stars": 3,
@@ -236,12 +236,12 @@
     "fetchedAt": "2026-10-19T18:35:23.133Z"
   },
   "intentic": {
-    "stars": 100,
-    "fetchedAt": "2026-11-26T07:45:57.850Z"
+    "stars": 102,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "concord-mcp": {
-    "stars": 1621,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 1653,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "sno-station": {
     "stars": 1028,
@@ -252,28 +252,28 @@
     "fetchedAt": "2026-11-22T06:03:03.060Z"
   },
   "google-ax": {
-    "stars": 14914,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 14923,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "herdr": {
-    "stars": 53121,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 53255,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "friday": {
-    "stars": 127,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 131,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "caprock": {
     "stars": 54,
     "fetchedAt": "2026-11-26T21:14:46.153Z"
   },
   "orchestrator-inc": {
-    "stars": 15203,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 15220,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "kortix": {
-    "stars": 20809,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 20812,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "reliant": {
     "stars": 81,
@@ -284,11 +284,11 @@
     "fetchedAt": "2026-11-25T21:27:40.908Z"
   },
   "kwant": {
-    "stars": 716,
-    "fetchedAt": "2026-11-27T07:45:50.613Z"
+    "stars": 721,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   },
   "rakazo": {
-    "stars": 9951,
-    "fetchedAt": "2026-11-27T11:46:10.000Z"
+    "stars": 10006,
+    "fetchedAt": "2026-11-27T20:57:07.776Z"
   }
 }
