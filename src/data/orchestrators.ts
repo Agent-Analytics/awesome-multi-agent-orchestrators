@@ -7563,5 +7563,124 @@ export const orchestrators: OrchestratorEntry[] = [
       ctaHref: agentAnalyticsSignupHref("kwant"),
       screenshots: []
     }
+  },
+  {
+    slug: "rakazo", installMethod: "mcp",
+    rank: 61,
+    title: "Rakazo",
+    githubRepo: "elie222/rakazo",
+    category: "Multi-Agent Platforms And Builders",
+    visibility: "open",
+    accent: "orange",
+    mark: {
+      kind: "image",
+      src: "/logos/rakazo.png",
+      label: "Rakazo logo"
+    },
+    summary: "An Apache-2.0 self-hosted platform where each bot has a job, a model, memory, and a computer, and bots hand work to each other in a group.",
+    note: "Message them from Slack, Teams, or a self-hosted chat app, connect any MCP server, and a routine can start on a schedule, a webhook, or a GitHub event.",
+    overview: [
+      "Rakazo is an Apache-2.0 platform for persistent bots. The homepage opens with \"Give your bots a job\" and lists eight templates: Sales Outbound, Inbox Manager, Talent Scout, Expense Manager, Coding Agent, Account Manager, Paid Media, and Chief of Staff. The getting-started page says each bot has its own conversations, memory, routines, and computer, and keeps working on the web, desktop, and mobile apps. A new account starts with a first bot named Chief. The source repository is elie222/rakazo, linked as Source code on the homepage. Its LICENSE file is the Apache License 2.0, copyright 2026 Rakazo contributors. The homepage, the pricing page, and the terms page call that same code Apache-2.0. Self-hosting is free. The homepage labels the hosted cloud as beta.",
+      "People reach a bot from the Rakazo apps or from a linked chat app. The chat-apps page lists Microsoft Teams, Slack, Telegram, WhatsApp, iMessage, SMS, and Feishu/Lark, and says replies return to the same chat app. The homepage marks iMessage and SMS, WhatsApp, and Telegram as self-hosted. A bot answers one chat app at a time. Slack can answer workspace channels. Microsoft Teams channels and group chats are not supported, and WhatsApp groups are not supported. Telegram and supported iMessage connections can join a personal group after you approve the invite.",
+      "Every bot has a computer with a browser, a terminal, files, and a desktop. In the bot's settings, Computer is Team or Private. Team is the default: bots in a space share one computer's files and installed tools, and each bot gets its own screen. Private gives that bot a computer of its own. The desktop app can also let bots run commands and use apps on the Mac or PC where the app is installed, after you turn on Let bots use this computer. A bot asks before it first uses each app in a space. The homepage says you choose a different model for each bot, and lists Claude, ChatGPT, OpenRouter, Grok, Ollama, and LM Studio. In Settings, Models, you sign in with ChatGPT, connect an API key for OpenAI, Anthropic, Google, OpenRouter, and others, or paste an OpenAI-compatible server URL such as Ollama. A main model applies unless that bot, or one routine, picks its own, and a fallback list runs if the main model fails or hits a limit. The homepage FAQ says you can sign in with a Claude Pro or Max plan or an eligible ChatGPT plan, or point a bot at Ollama or LM Studio.",
+      "A group chat holds 2 to 10 bots. Each keeps its own memory, computer, and instructions, and the group only shares the conversation. With no mention, a message can reach every member. @Name sends it to that bot. A bot can message another bot in the same space, and that work happens in the other bot's own chat. For a large task, a bot can start short-lived subagents that work in parallel and report back. Those helpers have no chat or memory of their own. Show a task once on the bot's computer with Teach a task, on the web or desktop app, and the bot posts a draft skill you can edit and save. A skill you add yourself is available to all of your bots. A skill a bot saves stays in the space where it was made. Skills added from GitHub or a plugin are instructions only, and any scripts they include are not run. Each bot keeps short notes in MEMORY.md, at most 4 KB. Shared memory holds notes every bot in the space reads.",
+      "A routine is a prompt a bot runs on its own. Triggers include a schedule, a watch for a change, a webhook, a GitHub webhook for pushes, issues, and pull requests, email, and a Slack message. The homepage says you connect Gmail, GitHub, Notion, and any MCP server. In Integrations, the plus button adds an MCP server at an HTTPS address, and you choose which bots may use it. When a bot wants a server it has not used, it asks first. The README says users can add an HTTPS MCP server without a managed catalog, and that local stdio MCP servers stay off until MCP_STDIO_ENABLED is true and the command is listed in MCP_STDIO_ALLOWED_COMMANDS. The integrations page says a self-hosted server can also run those local servers, which an admin adds, and that credentials are encrypted and never sent to the model. Settings, Approvals offers Ask, Auto, or Never ask. Ask waits before an action that changes something, costs money, or sends something out. Auto uses a separate approval model to check those actions. Never ask runs actions without waiting, except where a Block rule or the spending limit stops one. The docs say the mode works the same in a routine and in a chat app you linked. An approval card from a run nobody is watching expires after 30 minutes by default. The self-hosting guide says the signed-in product is a long-running API, a Graphile Worker, Postgres, and a computer provider, and that a server needs 2 vCPUs and 4 GB of RAM. The published-image installer starts that stack with Docker Compose. The README says local Docker computers are on by default. The homepage FAQ says a hosted plan includes a cloud computer and a monthly allowance of computer hours, with up to 5 computers running at once, and no overage charges."
+    ],
+    bestFor: [
+      "A self-hosted bot for each job, with its own model, memory, and computer",
+      "Group chats where bots hand work on, plus short-lived subagents",
+      "Slack, Teams, or a self-hosted chat app, with MCP servers and scheduled routines"
+    ],
+    tags: [
+      "self-hosted",
+      "bot jobs",
+      "MCP",
+      "group chats",
+      "Apache-2.0"
+    ],
+    links: [
+      {
+        label: "Website",
+        href: "https://rakazo.com/",
+        emphasis: "primary"
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/elie222/rakazo"
+      },
+      {
+        label: "Docs",
+        href: "https://rakazo.com/docs/"
+      },
+      {
+        label: "Self-hosting",
+        href: "https://rakazo.com/docs/self-host/"
+      },
+      {
+        label: "Groups",
+        href: "https://rakazo.com/docs/groups/"
+      },
+      {
+        label: "Integrations",
+        href: "https://rakazo.com/docs/integrations/"
+      },
+      {
+        label: "Models",
+        href: "https://rakazo.com/docs/models/"
+      },
+      {
+        label: "README",
+        href: "https://github.com/elie222/rakazo/blob/main/README.md"
+      },
+      {
+        label: "License",
+        href: "https://github.com/elie222/rakazo/blob/main/LICENSE"
+      }
+    ],
+    screenshots: [
+      {
+        src: "/images/players/rakazo/rakazo-groups.png",
+        alt: "A Rakazo group chat named Launch team, where a message mentions Researcher and Writer, and Researcher, Writer, and Sales reply in the same thread.",
+        caption: "Group chat from the elie222/rakazo README (docs/screenshots/readme/groups.png), retrieved November 27, 2026; not a local runtime test.",
+        sourceName: "Rakazo GitHub README",
+        sourceUrl: "https://github.com/elie222/rakazo/blob/main/README.md"
+      },
+      {
+        src: "/images/players/rakazo/rakazo-integrations.png",
+        alt: "The Rakazo integrations catalog, with a search box, category filters, and rows for Gmail, Google Drive, Notion, Google Calendar, and Slack.",
+        caption: "Integrations catalog from the elie222/rakazo README (docs/screenshots/readme/integrations.png), retrieved November 27, 2026; not a local runtime test. One visible row names a hosted MCP server.",
+        sourceName: "Rakazo GitHub README",
+        sourceUrl: "https://github.com/elie222/rakazo/blob/main/README.md"
+      },
+      {
+        src: "/images/players/rakazo/rakazo-routines.png",
+        alt: "An Inbox bot chat beside an active weekday routine named Morning sweep, set for weekdays at 7:00 AM, with run history for November 4, 5, and 6.",
+        caption: "Weekday routine from the elie222/rakazo README (docs/screenshots/readme/routines.png), retrieved November 27, 2026; not a local runtime test.",
+        sourceName: "Rakazo GitHub README",
+        sourceUrl: "https://github.com/elie222/rakazo/blob/main/README.md"
+      },
+      {
+        src: "/images/players/rakazo/rakazo-architecture.svg",
+        alt: "Diagram of Rakazo: a template or a chat message reaches a bot with its own model and computer, a group hands work on with a mention, and a routine can start from a schedule, a webhook, or a GitHub event.",
+        caption: "Diagram of the documented flow: a bot keeps its own model and computer, a group hands work on with a mention, and a routine can start from a schedule, a webhook, or a GitHub event. Drawn from the Rakazo homepage, the groups docs, the routines docs, and the integrations docs, retrieved November 27, 2026; not a product screenshot.",
+        sourceName: "Rakazo groups docs",
+        sourceUrl: "https://rakazo.com/docs/groups/"
+      }
+    ],
+    agentAnalytics: {
+      heading: "Measure outcomes from Rakazo-run agent work",
+      valueProp: "Rakazo runs persistent bots that hand work to each other and can wake on a schedule or a GitHub event. Separately configured product analytics can show the observed user-facing results of a change those bots helped prepare.",
+      measurementLoop: [
+        "bots hand work to each other in a group, or a routine starts on a schedule, a webhook, or a GitHub event",
+        "the reviewed change is deployed to a separately instrumented project",
+        "a human or an authorized agent reads observed product outcomes",
+        "the team uses that evidence to choose the next task"
+      ],
+      setupNotes: "This is an optional measurement workflow, not a native Rakazo integration with Agent Analytics. Configure product tracking and authorized analytics access separately; the listing does not install tracking or report Rakazo bot activity.",
+      prompt: "If product tracking and analytics access are already configured, inspect the deployed change over an appropriate observation window. Report measured outcomes, missing evidence and limitations. Do not infer causation from before-and-after movement or treat bot activity as product usage.",
+      ctaLabel: "Explore outcome measurement",
+      ctaHref: agentAnalyticsSignupHref("rakazo"),
+      screenshots: []
+    }
   }
 ];
