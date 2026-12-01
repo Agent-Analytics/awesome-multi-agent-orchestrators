@@ -165,6 +165,8 @@ Frameworks and product surfaces for creating agents, teams, workflows, chatflows
 
 Systems where the central object is the team, company, room, protocol, role, goal, job, or handoff layer between agents.
 
+- [Alook](https://alook.ai/) ([GitHub](https://github.com/alookai/alook)) - Apache-2.0 collaboration workspace where people and locally running coding agents share rooms, channels, and persistent identities.
+
 - [OpenRig](https://github.com/mvschwarz/openrig) ([README](https://github.com/mvschwarz/openrig/blob/main/README.md)) - Apache-2.0 local team coordination through YAML RigSpecs, native coding agents in tmux, messaging, and topology snapshot/restore. Requires Node.js 22 or 24 and tmux on macOS/Linux; setup/startup can write provider hooks and trust settings beyond what dry-run previews.
 - [Ruflo](https://github.com/ruvnet/ruflo) ([Swarm plugin docs](https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-swarm/README.md)) - MIT-licensed coding-agent meta-harness, formerly Claude Flow, for coordinated Claude Code and Codex swarms with team topologies, messaging, and per-agent worktrees. Lite plugins differ from full CLI initialization, which writes configuration/hooks and registers MCP; swarm plugin compatibility and early-access hook requirements apply.
 - [CrewAI](https://www.crewai.com/) ([GitHub](https://github.com/crewAIInc/crewAI)) - MIT-licensed Python framework. Crews are role and task JSON. Flows are event-driven Python that can call those crews. Agents can attach MCP servers.
