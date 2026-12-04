@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+  <title id="title">OrchestKit parallel phases</title>
+  <desc id="desc">A diagram of OrchestKit: a skill starts a phase of specialist subagents that do not talk to each other, and the next phase waits until that phase finishes.</desc>
+  <style>
+    .serif { font-family: Georgia, "Times New Roman", serif; fill: #1d1712; }
+    .body { font-family: Outfit, "Segoe UI", sans-serif; fill: #5e554d; }
+    .label { font-family: "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.08em; fill: #1d4e89; }
+    .title { font-size: 42px; }
+    .node { font-size: 26px; font-weight: 700; fill: #1d1712; }
+    .small { font-size: 18px; }
+    .card { fill: #fffaf2; stroke: #1d1712; stroke-opacity: 0.18; }
+    .blue { fill: #eef4fb; stroke: #1d4e89; }
+    .paper { fill: #fbf1e4; stroke: #c56a2d; }
+  </style>
+  <rect width="1400" height="900" fill="#f8f2e7"/>
+  <text class="label" x="64" y="64" font-size="16">ORCHESTKIT</text>
+  <text class="serif title" x="64" y="112">A phase, then a wait</text>
+  <text class="body" x="64" y="150" font-size="20">Specialists in one phase do not talk to each other.</text>
+
+  <g>
+    <rect class="card" x="64" y="190" width="380" height="168" rx="22"/>
+    <text class="label" x="88" y="228" font-size="14">1</text>
+    <text class="node" x="88" y="266">A skill</text>
+    <text class="body small" x="88" y="300">/ork:implement or</text>
+    <text class="body small" x="88" y="324">/ork:review-pr</text>
+  </g>
+  <path d="M456 274 H500" fill="none" stroke="#1d4e89" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect class="card blue" x="512" y="190" width="400" height="168" rx="22"/>
+    <text class="label" x="536" y="228" font-size="14">2</text>
+    <text class="node" x="536" y="266">One phase</text>
+    <text class="body small" x="536" y="300">Own context, own tools</text>
+    <text class="body small" x="536" y="324">No sibling chat</text>
+  </g>
+  <path d="M924 274 H968" fill="none" stroke="#1d4e89" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect class="card" x="980" y="190" width="356" height="168" rx="22"/>
+    <text class="label" x="1004" y="228" font-size="14">3</text>
+    <text class="node" x="1004" y="266">Next phase</text>
+    <text class="body small" x="1004" y="300">Starts after this</text>
+    <text class="body small" x="1004" y="324">phase finishes</text>
+  </g>
+
+  <g>
+    <rect class="card blue" x="64" y="400" width="420" height="200" rx="22"/>
+    <text class="label" x="88" y="444" font-size="14">IMPLEMENT</text>
+    <text class="node" x="88" y="488">Up to 14 agents</text>
+    <text class="body small" x="88" y="526">Full-stack scope: 5, then</text>
+    <text class="body small" x="88" y="550">5, then 4.</text>
+  </g>
+  <g>
+    <rect class="card" x="516" y="400" width="400" height="200" rx="22"/>
+    <text class="label" x="540" y="444" font-size="14">REVIEW</text>
+    <text class="node" x="540" y="488">Six reviewers</text>
+    <text class="body small" x="540" y="526">A seventh joins when the</text>
+    <text class="body small" x="540" y="550">pull request includes AI or ML.</text>
+  </g>
+  <g>
+    <rect class="card paper" x="948" y="400" width="388" height="200" rx="22"/>
+    <text class="label" x="972" y="444" font-size="14">DELEGATION</text>
+    <text class="node" x="972" y="488">Advisory grant</text>
+    <text class="body small" x="972" y="526">The host does not enforce</text>
+    <text class="body small" x="972" y="550">the agent list. Depth</text>
+    <text class="body small" x="972" y="574">telemetry is dormant.</text>
+  </g>
+
+  <g>
+    <rect class="card" x="64" y="640" width="1272" height="190" rx="22"/>
+    <text class="label" x="88" y="688" font-size="14">WHERE IT RUNS</text>
+    <text class="node" x="88" y="734">Inside the host you already use</text>
+    <text class="body small" x="88" y="776">The patterns page describes the host's task tool. It does not describe a separate process that launches several coding-agent CLIs.</text>
+  </g>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4e89"/>
+    </marker>
+  </defs>
+</svg>

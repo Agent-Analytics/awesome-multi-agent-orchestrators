@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+  <title id="title">OrchestKit host table</title>
+  <desc id="desc">A diagram of the OrchestKit README host table: Claude Code lists 82 skills, 36 agents, and 163 hooks; Cursor marks hooks as not yet available; Codex lists 9 skills and 4 roles.</desc>
+  <style>
+    .serif { font-family: Georgia, "Times New Roman", serif; fill: #1d1712; }
+    .body { font-family: Outfit, "Segoe UI", sans-serif; fill: #5e554d; }
+    .label { font-family: "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.08em; fill: #1d4e89; }
+    .title { font-size: 42px; }
+    .node { font-size: 26px; font-weight: 700; fill: #1d1712; }
+    .small { font-size: 18px; }
+    .card { fill: #fffaf2; stroke: #1d1712; stroke-opacity: 0.18; }
+    .blue { fill: #eef4fb; stroke: #1d4e89; }
+    .paper { fill: #fbf1e4; stroke: #c56a2d; }
+  </style>
+  <rect width="1400" height="900" fill="#f8f2e7"/>
+  <text class="label" x="64" y="64" font-size="16">ORCHESTKIT</text>
+  <text class="serif title" x="64" y="112">What the host table loads</text>
+  <text class="body" x="64" y="150" font-size="20">Counts from the generated README table, retrieved December 4, 2026.</text>
+
+  <g>
+    <rect class="card blue" x="64" y="190" width="420" height="250" rx="22"/>
+    <text class="label" x="88" y="234" font-size="14">CLAUDE CODE</text>
+    <text class="node" x="88" y="282">82 skills</text>
+    <text class="body small" x="88" y="322">36 agents, 163 hooks</text>
+    <text class="body small" x="88" y="354">Needs 2.1.328 or newer</text>
+    <text class="body small" x="88" y="394">ork-extras adds 33 skills</text>
+  </g>
+  <g>
+    <rect class="card" x="516" y="190" width="400" height="250" rx="22"/>
+    <text class="label" x="540" y="234" font-size="14">CURSOR</text>
+    <text class="node" x="540" y="282">Same plugin</text>
+    <text class="body small" x="540" y="322">82 skills plus extras</text>
+    <text class="body small" x="540" y="354">36 agents</text>
+    <text class="body small" x="540" y="394">Hooks marked not yet</text>
+  </g>
+  <g>
+    <rect class="card" x="948" y="190" width="388" height="250" rx="22"/>
+    <text class="label" x="972" y="234" font-size="14">CODEX</text>
+    <text class="node" x="972" y="282">9 skills</text>
+    <text class="body small" x="972" y="322">4 roles</text>
+    <text class="body small" x="972" y="354">Hooks marked not yet</text>
+    <text class="body small" x="972" y="394">Separate ork-codex pack</text>
+  </g>
+
+  <g>
+    <rect class="card paper" x="64" y="480" width="1272" height="160" rx="22"/>
+    <text class="label" x="88" y="524" font-size="14">OTHER HOSTS</text>
+    <text class="node" x="88" y="568">A smaller measured subset</text>
+    <text class="body small" x="88" y="604">Devin, OpenCode, Muse Code, Pi, and Antigravity are in the same table, each with fewer surfaces.</text>
+  </g>
+
+  <g>
+    <rect class="card" x="64" y="676" width="1272" height="160" rx="22"/>
+    <text class="label" x="88" y="720" font-size="14">LOGS</text>
+    <text class="node" x="88" y="764">On the machine, unless a sink is set</text>
+    <text class="body small" x="88" y="800">The README says remote sync is off and that there is no analytics ping.</text>
+  </g>
+</svg>
