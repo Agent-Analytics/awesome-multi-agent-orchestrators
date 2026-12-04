@@ -7682,5 +7682,101 @@ export const orchestrators: OrchestratorEntry[] = [
       ctaHref: agentAnalyticsSignupHref("rakazo"),
       screenshots: []
     }
+  },
+  {
+    slug: "orchestkit",
+    installMethod: "cli-and-skill",
+    rank: 62,
+    title: "OrchestKit",
+    githubRepo: "yonatangross/orchestkit",
+    category: "Multi-Agent Platforms And Builders",
+    visibility: "open",
+    accent: "sky",
+    mark: {
+      kind: "monogram",
+      value: "Ok",
+      label: "OrchestKit monogram"
+    },
+    summary:
+      "An MIT-licensed plugin of skills, specialist agents, and lifecycle hooks for Claude Code and other coding-agent hosts, with documented parallel subagent workflows.",
+    note:
+      "On Claude Code the core plugin lists 82 skills, 36 agents, and 163 hooks; other hosts get a smaller subset, and hook logs stay on the machine unless a sink is set.",
+    overview: [
+      "OrchestKit is an MIT-licensed plugin in yonatangross/orchestkit. The LICENSE file is the MIT License, copyright 2026 OrchestKit Contributors. The site at orchestkit.dev and the README both call the plugin free, with no OrchestKit account and no paid OrchestKit tier. The latest non-prerelease tag is v10.22.1, published 2026-12-04. Its notes record a docs-site dependency bump. The README's generated host table lists 82 skills, 36 agents, and 163 hooks for the core ork plugin on Claude Code 2.1.328 or newer, and 33 more skills in the opt-in ork-extras plugin. The repository description's 115 skills is that sum. The Claude Code install line is claude plugin marketplace add yonatangross/orchestkit && claude plugin install ork@orchestkit. ork tracks the latest release. ork-alpha tracks main.",
+      "The multi-agent patterns page describes /ork:implement and /ork:review-pr as workflows that spawn specialist subagents inside the host. For implement, a full-stack scope can run up to 14 agents: five in a design phase, five in an implementation phase, and four in a validation phase. Agents in one phase run together and do not communicate with each other. The next phase starts after that phase finishes. Review dispatches six reviewers at once, and a seventh when the pull request includes AI or ML code. The same page says nested delegation, since Claude Code 2.1.172, is a prompt grant. Claude Code does not enforce the parenthesized agent list, and depth telemetry is dormant because hook payloads carry no parent link. These are skill instructions for the host's task tool, not a separate orchestrator process.",
+      "The same host table is narrower off Claude Code. Cursor gets the ork plugin, and the table marks hooks as not yet available. Codex lists 9 skills and 4 roles, ork_explorer, ork_implementer, ork_reviewer, and ork_verifier, and marks hooks as not yet available. Devin lists 82 skills, 36 agents, and 58 of 103 hooks. OpenCode lists 12 skills and no agents or hooks. Muse Code lists 82 skills and no agents or hooks. Pi lists 82 skills, with agents not yet measured and hooks not yet available. Antigravity lists 82 skills, 36 agents, and no hooks. The README dates those measurements: pi, Codex CLI, and cursor-agent on 2026-09-08; Antigravity on 2026-09-18; Devin, Antigravity 1.5.14, OpenCode 1.19.6, and Muse Code 1.4.25 on 2026-11-22. Context7 is a recommended MCP server the plugin does not ship. The README states a free tier of 1,000 requests on public repositories, and Context7 Pro at $10 per seat per month. Hook events are written on the machine, including ~/.local/state/orchestkit/events.jsonl. The README says remote sync is off and that there is no analytics ping. A remote POST happens only if a hook URL and token, a telemetry sink, or the opt-in TypeSafe settings are set. By default a session-identity hook can run claude -p --model haiku on the first prompt unless ORK_SESSION_IDENTITY=0. The host's own model login still applies."
+    ],
+    bestFor: [
+      "Parallel specialist subagents for a feature or a pull-request review inside Claude Code",
+      "A skill and hook layer on a coding-agent host you already run",
+      "Local hook logs, with remote telemetry off unless you set a sink"
+    ],
+    tags: ["MIT", "Claude Code", "subagents", "hooks", "skills"],
+    links: [
+      {
+        label: "Website",
+        href: "https://orchestkit.dev/",
+        emphasis: "primary"
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/yonatangross/orchestkit"
+      },
+      {
+        label: "Docs",
+        href: "https://orchestkit.dev/docs"
+      },
+      {
+        label: "Multi-agent patterns",
+        href: "https://orchestkit.dev/docs/agents/multi-agent-patterns"
+      },
+      {
+        label: "Compatibility",
+        href: "https://orchestkit.dev/docs/compatibility"
+      },
+      {
+        label: "README",
+        href: "https://github.com/yonatangross/orchestkit/blob/main/README.md"
+      },
+      {
+        label: "License",
+        href: "https://github.com/yonatangross/orchestkit/blob/main/LICENSE"
+      },
+      {
+        label: "v10.22.1",
+        href: "https://github.com/yonatangross/orchestkit/releases/tag/v10.22.1"
+      }
+    ],
+    screenshots: [
+      {
+        src: "/images/players/orchestkit/orchestkit-phases.svg",
+        alt: "Diagram of OrchestKit: a skill starts a phase of specialist subagents that do not talk to each other, and the next phase waits until that phase finishes.",
+        caption: "Diagram of the documented phase flow. Drawn from the OrchestKit multi-agent patterns page, retrieved December 4, 2026; not a product screenshot. The v10.22.1 release media is a title card, not a session capture.",
+        sourceName: "OrchestKit multi-agent patterns",
+        sourceUrl: "https://orchestkit.dev/docs/agents/multi-agent-patterns"
+      },
+      {
+        src: "/images/players/orchestkit/orchestkit-hosts.svg",
+        alt: "Diagram of the OrchestKit host table: Claude Code lists 82 skills, 36 agents, and 163 hooks; Cursor marks hooks as not yet available; Codex lists 9 skills and 4 roles.",
+        caption: "Diagram of the README host table. Drawn from the yonatangross/orchestkit README, retrieved December 4, 2026; not a product screenshot. Other hosts in that table are a smaller measured subset.",
+        sourceName: "OrchestKit GitHub README",
+        sourceUrl: "https://github.com/yonatangross/orchestkit/blob/main/README.md"
+      }
+    ],
+    agentAnalytics: {
+      heading: "Measure outcomes from OrchestKit-guided agent work",
+      valueProp: "OrchestKit adds specialist subagents and hooks inside a coding agent you already run. Separately configured product analytics can show the observed user-facing results of a change those workflows helped prepare.",
+      measurementLoop: [
+        "a documented workflow such as /ork:implement or /ork:review-pr runs specialist subagents on a change",
+        "the reviewed change is deployed to a separately instrumented project",
+        "a human or an authorized agent reads observed product outcomes",
+        "the team uses that evidence to choose the next task"
+      ],
+      setupNotes: "This is an optional measurement workflow, not a native OrchestKit integration with Agent Analytics. Configure product tracking and authorized analytics access separately; the listing does not install tracking or report OrchestKit hook logs.",
+      prompt: "If product tracking and analytics access are already configured, inspect the deployed change over an appropriate observation window. Report measured outcomes, missing evidence and limitations. Do not infer causation from before-and-after movement or treat hook logs as product usage.",
+      ctaLabel: "Explore outcome measurement",
+      ctaHref: agentAnalyticsSignupHref("orchestkit"),
+      screenshots: []
+    }
   }
 ];
