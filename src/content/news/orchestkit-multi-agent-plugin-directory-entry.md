@@ -1,6 +1,6 @@
 ---
 title: "OrchestKit joins Open Orchestrators as a multi-agent coding plugin"
-description: "OrchestKit is an MIT-licensed plugin of skills, specialist agents, and lifecycle hooks. On Claude Code it documents parallel subagent workflows for implementation and pull-request review."
+description: "A short look at the MIT OrchestKit plugin: parallel specialist workflows inside a coding agent, what it costs, what it logs, and how to pair it with Agent Analytics in the same editor."
 date: 2026-12-04T08:20:00Z
 playerSlug: "orchestkit"
 sourceName: "OrchestKit multi-agent patterns"
@@ -13,38 +13,45 @@ tags:
   - subagents
   - mit
 draft: true
+ogImage: "/images/news/orchestkit-homepage-hero.webp"
 ---
 
-OrchestKit has been added to the Open Orchestrators directory as a plugin of skills, specialist agents, and lifecycle hooks for coding-agent hosts. The public repository is [yonatangross/orchestkit](https://github.com/yonatangross/orchestkit). The project site is [orchestkit.dev](https://orchestkit.dev/).
+![OrchestKit homepage: the headline Stop explaining your stack, host install chips, and the Claude Code install card.](/images/news/orchestkit-homepage-hero.webp)
 
-The LICENSE file in that repository is the MIT License, copyright 2026 OrchestKit Contributors. The site and the README both describe the plugin as free, with no OrchestKit account and no paid OrchestKit tier. Model calls still go through the host you already use, such as a Claude Code login. The README names Context7 as a recommended MCP server the plugin does not ship. It states a free tier of 1,000 requests on public repositories, and Context7 Pro at $10 per seat per month.
+*Homepage hero from [orchestkit.dev](https://orchestkit.dev/), captured 2026-12-04. The cookie notice and the version announcement were dismissed before the capture.*
 
-The README's generated host table is the count to use. On Claude Code 2.1.328 or newer, the core `ork` plugin lists 82 skills, 36 agents, and 163 hooks. A second plugin, `ork-extras`, lists 33 more skills. The repository description's 115 skills is that sum. The same table is narrower on other hosts. Cursor installs the `ork` plugin, and the table marks hooks as not yet available. Codex lists 9 skills and 4 roles, `ork_explorer`, `ork_implementer`, `ork_reviewer`, and `ork_verifier`, and marks hooks as not yet available. Devin, OpenCode, Muse Code, Pi, and Antigravity appear with smaller measured surfaces. The README dates those measurements: pi, Codex CLI, and cursor-agent on 2026-09-08; Antigravity on 2026-09-18; Devin, Antigravity 1.5.14, OpenCode 1.19.6, and Muse Code 1.4.25 on 2026-11-22.
+## What it is
 
-The orchestration surface is documented on the [multi-agent patterns](https://orchestkit.dev/docs/agents/multi-agent-patterns) page, retrieved 2026-12-04. `/ork:implement` is described as a phased workflow. A full-stack scope can run up to 14 agents: five in a design phase, five in an implementation phase, and four in a validation phase. Agents in one phase run together and do not communicate with each other. The next phase starts after that phase finishes. `/ork:review-pr` dispatches six specialist reviewers at once, and a seventh when the pull request includes AI or ML code. The page says nested delegation, available since Claude Code 2.1.172, is a prompt grant. Claude Code does not enforce the parenthesized agent list. Depth telemetry is dormant because hook payloads carry no parent link. These workflows run inside the host. They are skill instructions for that host's task tool.
+OrchestKit is a plugin of skills, specialist agents, and lifecycle hooks for a coding agent you already run. Site: [orchestkit.dev](https://orchestkit.dev/). Repository: [yonatangross/orchestkit](https://github.com/yonatangross/orchestkit). On 2026-12-04 GitHub listed 314 stars. [v10.22.1](https://github.com/yonatangross/orchestkit/releases/tag/v10.22.1), published the same day, notes a docs-site dependency bump, not a workflow change.
 
-The latest non-prerelease tag is [v10.22.1](https://github.com/yonatangross/orchestkit/releases/tag/v10.22.1), published 2026-12-04. Its release notes record a docs-site dependency bump, dompurify from 3.4.18 to 3.5.1. They do not describe a change to the agent workflows. The repository was created 2025-12-31. GitHub listed 314 stars on 2026-12-04. The default branch had a push the same day.
+The [README](https://github.com/yonatangross/orchestkit/blob/main/README.md) host table lists 82 skills, 36 agents, and 163 hooks in the core plugin on Claude Code 2.1.328 or newer, plus 33 opt-in skills. Cursor gets the same plugin with hooks marked not yet. Codex lists 9 skills and 4 roles. Other hosts in that table are a smaller measured subset.
 
-The README's observation section says hook events are written on the machine, including `~/.local/state/orchestkit/events.jsonl`, and that remote sync is off. It says there is no analytics ping. A remote POST happens only when you set a hook URL and token, a telemetry sink, or the opt-in TypeSafe settings. Those TypeSafe settings send a redacted slice of a prompt to `api.typesafe.ai`. By default, a session-identity hook can run `claude -p --model haiku` on the first prompt unless `ORK_SESSION_IDENTITY=0`.
+## How the multi-agent workflows run
 
-For a team that ships a page or app with these workflows, a separate measurement loop is available. Install product analytics on the project the agents changed, apart from OrchestKit. After the change is deployed, read visits, sources, and the activation event you defined. Use that evidence when choosing the next task. OrchestKit's local hook log is a record of hook events on the machine. It is not product usage, and this loop is not an OrchestKit integration.
+The [multi-agent patterns](https://orchestkit.dev/docs/agents/multi-agent-patterns) page, read 2026-12-04, describes specialist subagents inside the host. A full-stack implement workflow can run up to 14 agents in phases: five, then five, then four. Agents in one phase do not talk to each other. The review workflow sends six reviewers at once, and a seventh when the pull request includes AI or ML code. Nested delegation is a prompt grant Claude Code does not enforce, and the page says depth telemetry is dormant.
 
-Source confidence: high for the LICENSE file, the repository, the site, the host table, the v10.22.1 publish time, and the multi-agent patterns page. The workflows were not executed for this note.
+## Cost and license
 
-Evidence:
+The [LICENSE](https://github.com/yonatangross/orchestkit/blob/main/LICENSE) file is MIT, copyright 2026 OrchestKit Contributors. The site and README call the plugin free, with no OrchestKit account. Model use still goes through the host. Context7 is a recommended server the plugin does not ship: 1,000 free requests, and Pro at $10 per seat per month.
 
-- [OrchestKit website](https://orchestkit.dev/)
-- [OrchestKit GitHub repository](https://github.com/yonatangross/orchestkit)
-- [LICENSE](https://github.com/yonatangross/orchestkit/blob/main/LICENSE)
-- [README host table and observation section](https://github.com/yonatangross/orchestkit/blob/main/README.md)
-- [Multi-agent patterns](https://orchestkit.dev/docs/agents/multi-agent-patterns)
-- [v10.22.1 release](https://github.com/yonatangross/orchestkit/releases/tag/v10.22.1)
+## Privacy and telemetry
 
-Explicit non-claims:
+Hook events stay on the machine. The README says remote sync is off and there is no analytics ping. A remote post happens only if you set a hook URL and token, a telemetry sink, or the opt-in TypeSafe settings, which send a redacted slice of a prompt to api.typesafe.ai. Unless turned off, a session-identity hook can send the branch name and the start of the first prompt to the host model.
 
-- This note does not claim OrchestKit launches Claude Code, Codex, and other harnesses as separate processes. The documented agents are subagents of the host.
-- This note does not claim every host receives 36 agents and 163 hooks. The README host table is the limit.
-- This note does not claim nested delegation is enforced by Claude Code. The patterns page says the grant is advisory and that depth telemetry is dormant.
-- This note does not claim a native OrchestKit integration with Agent Analytics.
-- This note does not claim model use is free. The plugin has no OrchestKit fee. The host, and any optional Context7 Pro or TypeSafe call, are separate.
-- The official v10.22.1 release media is a title card, not a capture of a running session, so this note has no product image.
+## Use OrchestKit with Agent Analytics
+
+Go from a question to a shipped fix without leaving the editor. These are two tools in that editor, not a native integration.
+
+Connect Agent Analytics to the same coding agent with its MCP server. Setup is on the [Agent Analytics docs](https://docs.agentanalytics.sh). The walkthrough is [Use OrchestKit with Agent Analytics](https://docs.agentanalytics.sh/guides/orchestkit/).
+
+1. Ask where the site loses signups. A funnel can show that drop when the events are already tracked. That read is not on the free hosted MCP list. If activation events are not defined, ask before treating a generic signup as the goal.
+2. Hand the fix to an OrchestKit workflow such as /ork:implement, and review it with /ork:review-pr.
+3. Deploy, then ask whether the step improved. The documented read is compare: free, keep, revert, or extend, ship day excluded, meant for ship day plus 8. It is a before-and-after reading, not proof of cause.
+
+Example prompts:
+
+- "Where does this project lose people between the first page and a signup? Use the project's activation events, and say so if they are not defined."
+- "Take that finding into /ork:implement, then run /ork:review-pr on the change before it ships."
+- "The change shipped on this date. On ship day plus 8, compare signups and tell me whether to keep, revert, or extend."
+
+Caveats: host counts are the README table, not every host; nested delegation is advisory; the plugin fee is zero and the host model is separate; this pairing is two tools in one editor.
