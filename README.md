@@ -172,6 +172,7 @@ Frameworks and product surfaces for creating agents, teams, workflows, chatflows
 
 Systems where the central object is the team, company, room, protocol, role, goal, job, or handoff layer between agents.
 
+- [Rudder](https://rudderhq.dev/) ([GitHub](https://github.com/Undertone0809/rudder), [Docs](https://docs.rudderhq.dev/)) - Apache-2.0 self-hosted multi-agent operating loop that connects goals, chats, issues, agent runs, review gates, budgets, and durable memory across local runtimes including Claude Code, Codex, Cursor, OpenClaw, Bash, and custom HTTP agents.
 - [Alook](https://alook.ai/) ([GitHub](https://github.com/alookai/alook)) - Apache-2.0 collaboration workspace where people and locally running coding agents share rooms, channels, and persistent identities.
 
 - [OpenRig](https://github.com/mvschwarz/openrig) ([README](https://github.com/mvschwarz/openrig/blob/main/README.md)) - Apache-2.0 local team coordination through YAML RigSpecs, native coding agents in tmux, messaging, and topology snapshot/restore. Requires Node.js 22 or 24 and tmux on macOS/Linux; setup/startup can write provider hooks and trust settings beyond what dry-run previews.
