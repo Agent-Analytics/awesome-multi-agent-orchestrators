@@ -258,6 +258,7 @@ Tools that are not orchestrators themselves, but make multi-agent systems easier
 - [Companies.sh](https://companies.sh/) - Reusable companies for AI agents: pre-built organizations that can be installed with a single command.
 - [Scalekit](https://scalekit.com) ([GitHub](https://github.com/scalekit-inc/scalekit-sdk-python), [Docs](https://docs.scalekit.com/agentkit/overview/)) - Commercial integration platform that gives agents 600+ connectors and 35,000+ tools with managed per-user credentials (OAuth 2.0, API keys, RSA key pairs and basic auth), token storage, scoped tool access and a hosted MCP server; SDKs for Python, Node, Go and Java are MIT-licensed.
 - [Orchestrator](https://zachealy1.github.io/orchestrator/) ([GitHub](https://github.com/zachealy1/orchestrator)) - MIT-licensed macOS workspace connecting Codex execution with Kanban tasks, subagent inspection, repository browsing, and local code review; public beta for macOS 15+ using the user's own supported Codex account.
+- [IMBA Wallet Agent MCP](https://api-docs.imbawallet.com/agent) ([GitHub](https://github.com/IMBAwallet/agent-mcp), [OpenAPI](https://imbawallet.com/openapi/agent.json)) - MIT-licensed Streamable HTTP MCP servers (`https://imbawallet.com/mcp/docs` keyless + `https://imbawallet.com/mcp/spend` Ed25519 prepaid) giving multi-agent workflows spend-capped virtual Visa/Mastercard cards, 150+ country travel eSIMs, ~20,000 gift cards, and KYT screening with zero crypto-withdrawal endpoints.
 
 ## Implementation Services
 
