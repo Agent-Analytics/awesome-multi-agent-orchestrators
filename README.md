@@ -270,6 +270,7 @@ Tools that are not orchestrators themselves, but make multi-agent systems easier
 - [Companies.sh](https://companies.sh/) - Reusable companies for AI agents: pre-built organizations that can be installed with a single command.
 - [Scalekit](https://scalekit.com) ([GitHub](https://github.com/scalekit-inc/scalekit-sdk-python), [Docs](https://docs.scalekit.com/agentkit/overview/)) - Commercial integration platform that gives agents 600+ connectors and 35,000+ tools with managed per-user credentials (OAuth 2.0, API keys, RSA key pairs and basic auth), token storage, scoped tool access and a hosted MCP server; SDKs for Python, Node, Go and Java are MIT-licensed.
 - [Orchestrator](https://zachealy1.github.io/orchestrator/) ([GitHub](https://github.com/zachealy1/orchestrator)) - MIT-licensed macOS workspace connecting Codex execution with Kanban tasks, subagent inspection, repository browsing, and local code review; public beta for macOS 15+ using the user's own supported Codex account.
+- [SeedTopic](https://seedtopic.com/api-docs) ([GitHub](https://github.com/Pocketaigc/seedtopic-mcp), [Rule Pre-Check](https://seedtopic.com/en/features/subreddit-rule-precheck)) - OpenAPI 3.1 API and zero-dependency MIT Python stdio MCP server (v0.2.0 --demo) that gives AI agents 0-credit subreddit rule pre-check and structured Reddit community campaign workflows.
 
 ## Implementation Services
 
