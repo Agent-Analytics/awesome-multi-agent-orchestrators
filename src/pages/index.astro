@@ -96,73 +96,7 @@ const jsonLd = {
     <NewsTicker posts={newsPosts} source="home_ticker" />
 
     <main>
-      <section id="news" class="hero section">
-        <div class="hero__grid">
-          <div class="hero__copy reveal" style="--delay:100ms;">
-            <p class="section-kicker">Open Orchestrators</p>
-            <h1 class="display-title">Open multi-agent orchestration platforms directory and news.</h1>
-            <p class="hero__lede">
-              Track the projects shaping multi-agent orchestration, then compare the
-              builders, workspaces, company OSes, coordination protocols, and visual
-              systems in one place. Closed products that matter to the community are
-              separated from the open directory.
-            </p>
-
-            <div class="hero__meta" aria-label="Directory stats">
-              <span class="meta-pill">
-                <strong>{String(totalEntries).padStart(2, "0")}</strong>
-                <span>projects</span>
-              </span>
-              <span class="meta-pill">
-                <strong>{String(newsPosts.length).padStart(2, "0")}</strong>
-                <span>news posts</span>
-              </span>
-            </div>
-          </div>
-
-          <aside class="hero__aside reveal" style="--delay:180ms;">
-            {featuredNews ? (
-              <>
-                <p class="directory-card__note-label">Latest story</p>
-                <NewsCard post={featuredNews} featured />
-              </>
-            ) : (
-              <>
-                <figure class="hero__art-frame">
-                  <img
-                    src="/assets/open-orchestrators-hero.png"
-                    alt="Editorial illustration of connected orchestration cards and nodes"
-                    class="hero__art"
-                    width="1200"
-                    height="896"
-                  />
-                </figure>
-                <p class="directory-card__note-label">What is in the cut</p>
-                <p class="hero__aside-copy">
-                  Parallel agent runners, workspaces, company OSes, coordination protocols, and visual builders.
-                </p>
-              </>
-            )}
-          </aside>
-        </div>
-      </section>
-
-      {secondaryNews.length > 0 && (
-        <section class="section">
-          <div class="section-heading">
-            <div>
-              <p class="section-kicker">Latest news</p>
-              <h2>News</h2>
-            </div>
-            <a href="/news/" class="text-link">All news</a>
-          </div>
-          <div class="news-grid">
-            {secondaryNews.map((post, index) => (
-              <NewsCard post={post} delay={260 + index * 55} />
-            ))}
-          </div>
-        </section>
-      )}
+      <h1 class="sr-only">Open multi-agent orchestration platforms directory and news.</h1>
 
       <section id="directory" class="section">
         <div class="section-heading">
@@ -196,6 +130,28 @@ const jsonLd = {
             {importantNotOpenOrchestrators.map((entry, index) => (
               <DirectoryCard entry={entry} delay={280 + index * 55} placement="home" />
             ))}
+          </div>
+        </section>
+      )}
+
+      {(featuredNews || secondaryNews.length > 0) && (
+        <section id="news" class="section">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Latest news</p>
+              <h2>News</h2>
+            </div>
+            <a href="/news/" class="text-link">All news</a>
+          </div>
+          <div class="home-news">
+            {featuredNews && <NewsCard post={featuredNews} featured />}
+            {secondaryNews.length > 0 && (
+              <div class="news-grid">
+                {secondaryNews.map((post, index) => (
+                  <NewsCard post={post} delay={260 + index * 55} />
+                ))}
+              </div>
+            )}
           </div>
         </section>
       )}

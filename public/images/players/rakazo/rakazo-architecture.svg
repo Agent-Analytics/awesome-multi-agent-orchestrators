@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+  <title id="title">Rakazo job, computer, group, and routine</title>
+  <desc id="desc">A diagram of Rakazo: a template or a chat message reaches a bot with its own model and computer, bots hand work on in a group, and a routine can start from a schedule, a webhook, or a GitHub event.</desc>
+  <style>
+    .serif { font-family: Georgia, "Times New Roman", serif; fill: #1d1712; }
+    .body { font-family: Outfit, "Segoe UI", sans-serif; fill: #5e554d; }
+    .label { font-family: "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.08em; fill: #c05612; }
+    .title { font-size: 42px; }
+    .node { font-size: 26px; font-weight: 700; fill: #1d1712; }
+    .small { font-size: 18px; }
+    .card { fill: #fffaf2; stroke: #1d1712; stroke-opacity: 0.18; }
+    .orange { fill: #fff1e6; stroke: #c05612; }
+    .amber { fill: #fbf1e4; stroke: #c56a2d; }
+  </style>
+  <rect width="1400" height="900" fill="#f8f2e7"/>
+  <text class="label" x="64" y="64" font-size="16">RAKAZO</text>
+  <text class="serif title" x="64" y="112">A job, then a handoff</text>
+  <text class="body" x="64" y="150" font-size="20">Each bot keeps its own model, memory, and computer.</text>
+
+  <g>
+    <rect class="card" x="64" y="190" width="380" height="168" rx="22"/>
+    <text class="label" x="88" y="228" font-size="14">1</text>
+    <text class="node" x="88" y="266">A job or a message</text>
+    <text class="body small" x="88" y="300">Template, Slack, Teams, or a</text>
+    <text class="body small" x="88" y="324">self-hosted chat app</text>
+  </g>
+  <path d="M456 274 H500" fill="none" stroke="#c05612" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect class="card orange" x="512" y="190" width="360" height="168" rx="22"/>
+    <text class="label" x="536" y="228" font-size="14">2</text>
+    <text class="node" x="536" y="266">One bot</text>
+    <text class="body small" x="536" y="300">Its own model and notes</text>
+  </g>
+  <path d="M884 274 H928" fill="none" stroke="#c05612" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect class="card" x="940" y="190" width="396" height="168" rx="22"/>
+    <text class="label" x="964" y="228" font-size="14">3</text>
+    <text class="node" x="964" y="266">Computer and MCP</text>
+    <text class="body small" x="964" y="300">Browser, terminal, files, HTTPS MCP</text>
+  </g>
+
+  <g>
+    <rect class="card orange" x="64" y="380" width="640" height="160" rx="22"/>
+    <text class="label" x="88" y="420" font-size="14">GROUP</text>
+    <text class="node" x="88" y="462">2 to 10 bots, one conversation</text>
+    <text class="body small" x="88" y="498">@Name sends the message to that bot. Subagents report back.</text>
+  </g>
+  <path d="M716 460 H760" fill="none" stroke="#c05612" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect class="card" x="772" y="380" width="564" height="160" rx="22"/>
+    <text class="label" x="796" y="420" font-size="14">ROUTINE</text>
+    <text class="node" x="796" y="462">It can start on its own</text>
+    <text class="body small" x="796" y="498">Schedule, webhook, or a GitHub push, issue, or PR</text>
+  </g>
+
+  <g>
+    <rect class="card amber" x="64" y="590" width="420" height="230" rx="22"/>
+    <text class="label" x="88" y="634" font-size="14">APPROVALS</text>
+    <text class="node" x="88" y="678">Ask, Auto, Never ask</text>
+    <text class="body small" x="88" y="716">The same mode applies in chat</text>
+    <text class="body small" x="88" y="742">and in a routine.</text>
+    <text class="body small" x="88" y="778">An unattended card expires.</text>
+  </g>
+  <g>
+    <rect class="card" x="516" y="590" width="400" height="230" rx="22"/>
+    <text class="label" x="540" y="634" font-size="14">WHERE IT RUNS</text>
+    <text class="node" x="540" y="678">Your server</text>
+    <text class="body small" x="540" y="716">Docker Compose on a machine</text>
+    <text class="body small" x="540" y="742">you control. Local Docker</text>
+    <text class="body small" x="540" y="768">computers start on.</text>
+  </g>
+  <g>
+    <rect class="card" x="948" y="590" width="388" height="230" rx="22"/>
+    <text class="label" x="972" y="634" font-size="14">HOSTED CLOUD</text>
+    <text class="node" x="972" y="678">Marked beta</text>
+    <text class="body small" x="972" y="716">The homepage labels the</text>
+    <text class="body small" x="972" y="742">hosted cloud beta. Self-hosting</text>
+    <text class="body small" x="972" y="768">stays Apache-2.0.</text>
+  </g>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c05612"/>
+    </marker>
+  </defs>
+</svg>
