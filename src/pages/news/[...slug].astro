@@ -1,9 +1,12 @@
 ---
 import { render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import FactsTable from "../../components/FactsTable.astro";
+import FaqSection from "../../components/FaqSection.astro";
 import NewsTicker from "../../components/NewsTicker.astro";
 import PlayerOutboundLink from "../../components/PlayerOutboundLink.astro";
 import { siteMeta } from "../../data/orchestrators";
+import { faqPageJsonLd } from "../../lib/faq";
 import { formatNewsDate, getNewsPlayer, getPublishedNewsPosts } from "../../lib/news";
 import { isPlayerDestinationHref, linkTypeForHref } from "../../lib/player-outbound.mjs";
 
@@ -27,20 +30,27 @@ const trackingPayload = JSON.stringify({
 const sourceIsPlayerDestination = Boolean(
   sourceUrl && player && isPlayerDestinationHref(player, sourceUrl)
 );
+const faqs = post.data.faqs ?? [];
+const articleUrl = new URL(`/news/${post.id}/`, Astro.site).toString();
 
-const jsonLd = {
+const newsJsonLd = {
   "@context": "https://schema.org",
   "@type": "NewsArticle",
   headline: post.data.title,
   description: post.data.description,
   datePublished: post.data.date.toISOString(),
-  url: new URL(`/news/${post.id}/`, Astro.site).toString(),
+  dateModified: "2026-12-25",
+  url: articleUrl,
+  mainEntityOfPage: articleUrl,
+  articleSection: post.data.category,
+  keywords: post.data.tags.join(", "),
   ...(post.data.ogImage && { image: new URL(post.data.ogImage, Astro.site).toString() }),
   author: { "@type": "Organization", name: siteMeta.name },
   publisher: { "@type": "Organization", name: siteMeta.name },
   ...(sourceUrl && { isBasedOn: sourceUrl }),
   ...(player && { about: { "@type": "SoftwareApplication", name: player.title } })
 };
+const jsonLd = faqs.length > 0 ? [newsJsonLd, faqPageJsonLd(faqs)] : newsJsonLd;
 ---
 
 <BaseLayout
@@ -83,6 +93,7 @@ const jsonLd = {
             {player && <span>{player.title}</span>}
           </div>
           <h1 class="article-title">{post.data.title}</h1>
+          {post.data.directAnswer && <p class="direct-answer">{post.data.directAnswer}</p>}
           <p class="article-description">{post.data.description}</p>
           <div class="news-card__actions">
             {player && (
@@ -121,9 +132,17 @@ const jsonLd = {
             )}
           </div>
         </header>
+        {post.data.comparison && (
+          <FactsTable
+            heading="Release facts"
+            kicker="Release comparison"
+            comparison={post.data.comparison}
+          />
+        )}
         <div class="article-content">
           <Content />
         </div>
+        {faqs.length > 0 && <FaqSection faqs={faqs} />}
       </article>
     </main>
   </div>

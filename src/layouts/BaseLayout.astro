@@ -25,6 +25,7 @@ const {
 
 const canonicalUrl = new URL(pathname, Astro.site).toString();
 const ogImageUrl = new URL(ogImage, Astro.site).toString();
+const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
 <!DOCTYPE html>
@@ -57,12 +58,12 @@ const ogImageUrl = new URL(ogImage, Astro.site).toString();
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
-    {jsonLd && (
+    {jsonLdBlocks.map((block) => (
       <script
         type="application/ld+json"
-        set:html={JSON.stringify(jsonLd)}
+        set:html={JSON.stringify(block)}
       />
-    )}
+    ))}
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
