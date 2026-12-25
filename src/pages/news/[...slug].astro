@@ -44,7 +44,7 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  title={`${post.data.title} | Open Orchestrators`}
+  title={post.data.seoTitle ?? `${post.data.title} | Open Orchestrators`}
   description={post.data.description}
   pathname={`/news/${post.id}/`}
   ogImage={post.data.ogImage}

@@ -5,6 +5,7 @@ const news = defineCollection({
   loader: glob({ pattern: "./*.md", base: "./src/content/news" }),
   schema: z.object({
     title: z.string(),
+    seoTitle: z.string().optional(),
     description: z.string(),
     date: z.coerce.date(),
     playerSlug: z.string(),

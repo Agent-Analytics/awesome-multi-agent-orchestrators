@@ -64,7 +64,7 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  title={`${entry.title} Multi-Agent Orchestration Profile | Open Orchestrators`}
+  title={entry.seoTitle ?? `${entry.title} Multi-Agent Orchestration Profile | Open Orchestrators`}
   description={`${entry.summary} See where ${entry.title} fits in multi-agent orchestration and how builders can measure project outcomes with Agent Analytics.`}
   pathname={profilePath}
   ogImage={sourceScreenshot?.src}
@@ -120,7 +120,7 @@ const jsonLd = {
               </div>
               <div>
                 <p class="section-kicker">Player profile</p>
-                <h1 class="player-title">{entry.title}</h1>
+                <h1 class="player-title">{entry.seoH1 ?? entry.title}</h1>
               </div>
             </div>
             <p class="player-summary">{entry.summary}</p>

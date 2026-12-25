@@ -62,6 +62,8 @@ export interface OrchestratorEntry {
   editorialImage?: OrchestratorEditorialImage;
   rank: number;
   title: string;
+  seoTitle?: string;
+  seoH1?: string;
   githubRepo?: string;
   featured?: boolean;
   visibility?: "open" | "not-open-important";
@@ -2605,6 +2607,7 @@ export const orchestrators: OrchestratorEntry[] = [
     installMethod: "mcp",
     rank: 9,
     title: "Dify",
+    seoTitle: "Dify: Open-Source Workflow and Agent Orchestration Studio",
     githubRepo: "langgenius/dify",
     accent: "blue",
     mark: {
@@ -2930,6 +2933,8 @@ export const orchestrators: OrchestratorEntry[] = [
     installMethod: "mcp",
     rank: 12,
     title: "Orca",
+    seoTitle: "Orca Orchestrator: Run Coding Agents in Parallel Git Worktrees",
+    seoH1: "Orca: agent orchestrator for coding-agent CLIs",
     githubRepo: "stablyai/orca",
     accent: "amber",
     mark: {
@@ -3650,6 +3655,7 @@ export const orchestrators: OrchestratorEntry[] = [
     slug: "oh-my-codex", installMethod: "cli-and-skill",
     rank: 26,
     title: "oh-my-codex",
+    seoTitle: "Oh My Codex (omx): Codex CLI Workflow Layer for Multi-Agent Work",
     githubRepo: "Yeachan-Heo/oh-my-codex",
     accent: "amber",
     mark: {
