@@ -1,5 +1,6 @@
 ---
 title: "T3 Code v0.1.9 and v0.1.10: native resume, keep-awake agents, and T3 Connect approvals"
+seoTitle: "T3 Code Release Notes and Changelog: v0.1.9 to v0.1.10 Native Resume"
 description: "A catch-up on T3 Code releases from Nov 11 to Nov 17, 2026: resume stopped Claude, Codex, OpenCode and Cursor threads without a new message, keep the computer awake while agents work, run the server as a Windows service, and approve new T3 Connect devices and agent sign-ins."
 date: 2026-11-17T08:30:00Z
 playerSlug: "t3-code"
