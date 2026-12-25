@@ -56,6 +56,16 @@ export interface OrchestratorEditorialImage {
   caption: string;
 }
 
+export interface OrchestratorFaq {
+  question: string;
+  answer: string;
+}
+
+export interface OrchestratorSpec {
+  label: string;
+  value: string;
+}
+
 export interface OrchestratorEntry {
   slug: string;
   category?: OrchestratorCategory;
@@ -64,6 +74,9 @@ export interface OrchestratorEntry {
   title: string;
   seoTitle?: string;
   seoH1?: string;
+  directAnswer?: string;
+  specs?: OrchestratorSpec[];
+  faqs?: OrchestratorFaq[];
   githubRepo?: string;
   featured?: boolean;
   visibility?: "open" | "not-open-important";
@@ -2608,6 +2621,31 @@ export const orchestrators: OrchestratorEntry[] = [
     rank: 9,
     title: "Dify",
     seoTitle: "Dify: Open-Source Workflow and Agent Orchestration Studio",
+    directAnswer:
+      "Dify is a workflow and agent studio you run with Docker Compose, from the application in langgenius/dify. An agent step gets its own sandbox, and MCP tools come from HTTP servers. The license is a modified Apache 2.0: multi-tenant hosting needs a commercial license, and one tenant is one workspace.",
+    specs: [
+      { label: "License", value: "Modified Apache License 2.0 with additional conditions. Multi-tenant hosting needs a commercial license. One tenant is one workspace." },
+      { label: "Repository", value: "langgenius/dify" },
+      { label: "Install and run model", value: "Docker Compose from the docker directory. docker compose up -d starts the services, and http://localhost/install finishes setup." },
+      { label: "Host requirements", value: "At least 2 CPU cores and 4 GiB of RAM, Docker with a running daemon, Docker Compose v2.35.0 or later, and OpenSSL." },
+      { label: "Agent model", value: "An agent has a sandbox where it runs commands, installs software, and handles files." },
+      { label: "MCP", value: "Imported MCP servers use HTTP transport only. A Dify app can also be published as an MCP server." },
+      { label: "Cloud", value: "Dify Cloud is at cloud.dify.ai." }
+    ],
+    faqs: [
+      {
+        question: "What is Dify?",
+        answer: "Dify is the application in langgenius/dify: a workflow and agent studio with a visual workflow canvas, a prompt IDE, a RAG pipeline, and agents that run in their own sandbox."
+      },
+      {
+        question: "How do you self-host Dify?",
+        answer: "The README install is Docker Compose from the docker directory. docker compose up -d starts the services, and http://localhost/install finishes setup."
+      },
+      {
+        question: "What license does Dify use?",
+        answer: "The LICENSE file calls itself a modified Apache License 2.0 with additional conditions. Operating a multi-tenant environment needs a commercial license from the producer unless Dify authorizes it in writing. One tenant is one workspace."
+      }
+    ],
     githubRepo: "langgenius/dify",
     accent: "blue",
     mark: {
@@ -2935,6 +2973,30 @@ export const orchestrators: OrchestratorEntry[] = [
     title: "Orca",
     seoTitle: "Orca Orchestrator: Run Coding Agents in Parallel Git Worktrees",
     seoH1: "Orca: agent orchestrator for coding-agent CLIs",
+    directAnswer:
+      "Orca is an MIT-licensed desktop app that runs coding-agent CLIs in separate git worktrees. Named CLIs include Claude Code, Codex, Grok, Cursor, GitHub Copilot, and OpenCode. Orchestration is documented as experimental, with supervised Runs, tasks, workers, and decision gates.",
+    specs: [
+      { label: "License", value: "MIT" },
+      { label: "Repository", value: "stablyai/orca" },
+      { label: "Supported CLIs", value: "Claude Code, Codex, Grok, Cursor, GitHub Copilot, and OpenCode" },
+      { label: "Install and run model", value: "Desktop app from orca.dev/download or GitHub release assets: a dmg for Apple Silicon or Intel, a Windows exe, or a Linux AppImage. Homebrew is brew install --cask stablyai/orca/orca." },
+      { label: "Work model", value: "Each agent works in a git worktree. Ways to run include this computer, an SSH host, and a per-worktree cloud VM." },
+      { label: "MCP", value: "Register endpoints under Settings, then Integrations, then MCP. Those tools appear inside agent CLIs that support MCP." }
+    ],
+    faqs: [
+      {
+        question: "What is Orca?",
+        answer: "Orca is an MIT-licensed desktop app in stablyai/orca that runs coding-agent CLIs in separate git worktrees, with supervised tasks, workers, and decision gates."
+      },
+      {
+        question: "Which coding-agent CLIs does Orca name?",
+        answer: "The README names Claude Code, Codex, Grok, Cursor, GitHub Copilot, and OpenCode."
+      },
+      {
+        question: "How do you install Orca?",
+        answer: "Install is a dmg for Apple Silicon or Intel, a Windows exe, or a Linux AppImage, from orca.dev/download or the GitHub release assets. Homebrew is brew install --cask stablyai/orca/orca."
+      }
+    ],
     githubRepo: "stablyai/orca",
     accent: "amber",
     mark: {
@@ -3656,6 +3718,31 @@ export const orchestrators: OrchestratorEntry[] = [
     rank: 26,
     title: "oh-my-codex",
     seoTitle: "Oh My Codex (omx): Codex CLI Workflow Layer for Multi-Agent Work",
+    directAnswer:
+      "oh-my-codex, also called OMX, is an MIT-licensed npm package that adds a workflow layer around the OpenAI Codex CLI. It adds skills, hooks, AGENTS.md, and state under .omx/, while Codex still does the execution. The recommended path is macOS or Linux with the Codex CLI.",
+    specs: [
+      { label: "License", value: "MIT" },
+      { label: "Repository", value: "Yeachan-Heo/oh-my-codex" },
+      { label: "Supported CLI", value: "OpenAI Codex CLI. OMX does not replace Codex. Codex remains the process that edits the repo." },
+      { label: "Install and run model", value: "npm install -g oh-my-codex. Requirements are Node.js 20 or newer, a codex binary on PATH, and Codex auth in that same shell." },
+      { label: "Setup", value: "omx setup --scope project --merge-agents from the git project that should own AGENTS.md, or omx setup --scope user when you are not preparing the current directory as an OMX project." },
+      { label: "State", value: "Durable files under .omx/ for plans, logs, memory, and mode state." },
+      { label: "Platforms", value: "The recommended path is macOS or Linux with the Codex CLI. Native Windows and the Codex App are documented as less supported." }
+    ],
+    faqs: [
+      {
+        question: "What is oh-my-codex?",
+        answer: "oh-my-codex, also called OMX, is an MIT-licensed npm package for people who already run OpenAI Codex CLI. It does not replace Codex. Codex remains the process that edits the repo."
+      },
+      {
+        question: "How do you install oh-my-codex?",
+        answer: "Install is npm install -g oh-my-codex. Requirements in the README are Node.js 20 or newer, a codex binary on PATH, and Codex auth in that same shell."
+      },
+      {
+        question: "What does OMX add around Codex?",
+        answer: "OMX adds prompts, skills, native Codex hooks, a HUD, and durable files under .omx/ for plans, logs, memory, and mode state."
+      }
+    ],
     githubRepo: "Yeachan-Heo/oh-my-codex",
     accent: "amber",
     mark: {

@@ -1,9 +1,12 @@
 ---
+import FactsTable from "../../components/FactsTable.astro";
+import FaqSection from "../../components/FaqSection.astro";
 import NewsCard from "../../components/NewsCard.astro";
 import PlayerOutboundLink from "../../components/PlayerOutboundLink.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import githubStars from "../../data/github-stars.json";
 import { orchestrators, siteMeta } from "../../data/orchestrators";
+import { faqPageJsonLd } from "../../lib/faq";
 import { getPublishedNewsPosts } from "../../lib/news";
 import { installDocsHref, installLinkLabel, promptHeading } from "../../lib/player-analytics.mjs";
 import { getPlayerHeroMedia } from "../../lib/player-media.mjs";
@@ -48,8 +51,10 @@ const installTrackPayload = JSON.stringify({
 const promptId = `aa-prompt-${entry.slug}`;
 const promptStatusId = `aa-prompt-status-${entry.slug}`;
 const furtherScreenshots = entry.screenshots.slice(1);
+const licenseLink = entry.links.find((link) => link.label === "License");
+const faqs = entry.faqs ?? [];
 
-const jsonLd = {
+const softwareJsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: entry.title,
@@ -59,8 +64,13 @@ const jsonLd = {
   sameAs: entry.links.map((link) => link.href),
   image: sourceScreenshot ? new URL(sourceScreenshot.src, Astro.site).toString() : undefined,
   mainEntityOfPage: new URL(profilePath, Astro.site).toString(),
-  publisher: { "@type": "Organization", name: siteMeta.name }
+  publisher: { "@type": "Organization", name: siteMeta.name },
+  dateModified: "2026-12-25",
+  keywords: entry.tags.join(", "),
+  ...(entry.githubRepo && { codeRepository: `https://github.com/${entry.githubRepo}` }),
+  ...(licenseLink && { license: licenseLink.href })
 };
+const jsonLd = faqs.length > 0 ? [softwareJsonLd, faqPageJsonLd(faqs)] : softwareJsonLd;
 ---
 
 <BaseLayout
@@ -123,6 +133,7 @@ const jsonLd = {
                 <h1 class="player-title">{entry.seoH1 ?? entry.title}</h1>
               </div>
             </div>
+            {entry.directAnswer && <p class="direct-answer">{entry.directAnswer}</p>}
             <p class="player-summary">{entry.summary}</p>
             {starLabel && fullStarCountLabel && (
               <div class="player-meta">
@@ -183,6 +194,10 @@ const jsonLd = {
           )}
         </section>
 
+        {entry.specs && entry.specs.length > 0 && (
+          <FactsTable heading={`${entry.title} facts`} kicker="Specs" specs={entry.specs} />
+        )}
+
         <section class="player-grid section reveal" style="--delay:180ms;">
           <div class="player-panel">
             <p class="section-kicker">Profile</p>
@@ -242,6 +257,8 @@ const jsonLd = {
             </div>
           </section>
         )}
+
+        {faqs.length > 0 && <FaqSection faqs={faqs} />}
 
         <section id="agent-analytics" class="agent-analytics-section section reveal" style="--delay:240ms;">
           <div class="agent-analytics-section__copy">
