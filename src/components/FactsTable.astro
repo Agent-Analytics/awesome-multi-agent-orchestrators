@@ -1,0 +1,67 @@
+---
+interface SpecRow {
+  label: string;
+  value: string;
+}
+
+interface ComparisonTable {
+  caption?: string;
+  columns: string[];
+  rows: string[][];
+}
+
+interface Props {
+  heading: string;
+  kicker?: string;
+  specs?: SpecRow[];
+  comparison?: ComparisonTable;
+}
+
+const { heading, kicker = "Facts", specs, comparison } = Astro.props;
+const hasSpecs = Boolean(specs?.length);
+const hasComparison = Boolean(comparison?.columns.length && comparison.rows.length);
+---
+
+{(hasSpecs || hasComparison) && (
+  <section class="facts-section section reveal" style="--delay:150ms;">
+    <div class="facts-panel">
+      <p class="section-kicker">{kicker}</p>
+      <h2>{heading}</h2>
+      <div class="facts-table-wrap">
+        {hasSpecs && specs && (
+          <table class="facts-table">
+            <tbody>
+              {specs.map((row) => (
+                <tr>
+                  <th scope="row">{row.label}</th>
+                  <td>{row.value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        {hasComparison && comparison && (
+          <table class="facts-table facts-table--comparison">
+            {comparison.caption && <caption>{comparison.caption}</caption>}
+            <thead>
+              <tr>
+                {comparison.columns.map((column) => (
+                  <th scope="col">{column}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {comparison.rows.map((row) => (
+                <tr>
+                  {row.map((cell, index) =>
+                    index === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+    </div>
+  </section>
+)}

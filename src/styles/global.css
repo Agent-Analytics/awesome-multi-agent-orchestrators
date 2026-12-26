@@ -598,10 +598,20 @@ img {
   letter-spacing: -0.04em;
 }
 
+.article-header .direct-answer {
+  max-width: 64ch;
+  margin: 0 0 16px;
+}
+
 .article-description {
   max-width: 64ch;
   margin: 0 0 24px;
   font-size: 1.08rem;
+}
+
+.article-shell .facts-section,
+.article-shell .faq-section {
+  margin-top: 28px;
 }
 
 .article-content {
@@ -975,11 +985,146 @@ img {
   font-size: clamp(3rem, 7vw, 5.2rem);
 }
 
+.direct-answer {
+  max-width: 62ch;
+  margin: 18px 0 0;
+  color: var(--ink);
+  font-size: 1.08rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
 .player-summary {
   max-width: 58ch;
   margin: 22px 0 0;
   color: var(--ink-dim);
   font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+.facts-section,
+.faq-section,
+.facts-panel,
+.faq-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.facts-panel,
+.faq-panel {
+  padding: clamp(24px, 3vw, 38px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.58), rgba(255, 250, 242, 0.9));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+}
+
+.facts-panel h2,
+.faq-panel h2 {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.facts-table-wrap {
+  margin-top: 22px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.facts-table {
+  width: 100%;
+  max-width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.facts-table caption {
+  caption-side: bottom;
+  margin-top: 12px;
+  color: var(--ink-dim);
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.facts-table th,
+.facts-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.facts-table th {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.facts-table td {
+  color: var(--ink-dim);
+}
+
+.facts-table tbody th {
+  width: 28%;
+  white-space: normal;
+}
+
+.facts-table--comparison tbody th {
+  width: 22%;
+  white-space: normal;
+}
+
+@media (max-width: 720px) {
+  .facts-table:not(.facts-table--comparison),
+  .facts-table:not(.facts-table--comparison) tbody,
+  .facts-table:not(.facts-table--comparison) tr,
+  .facts-table:not(.facts-table--comparison) th,
+  .facts-table:not(.facts-table--comparison) td {
+    display: block;
+    width: 100%;
+  }
+
+  .facts-table:not(.facts-table--comparison) tbody th {
+    padding-bottom: 4px;
+    border-bottom: 0;
+  }
+
+  .facts-table--comparison {
+    font-size: 0.86rem;
+  }
+
+  .facts-table--comparison th,
+  .facts-table--comparison td {
+    padding: 10px 8px;
+  }
+}
+
+.faq-list {
+  margin: 22px 0 0;
+}
+
+.faq-item + .faq-item {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.faq-item dt {
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.04rem;
+}
+
+.faq-item dd {
+  margin: 8px 0 0;
+  color: var(--ink-dim);
+  font-size: 1.02rem;
   line-height: 1.65;
 }
 
@@ -1039,6 +1184,7 @@ img {
   max-width: 70ch;
   color: var(--ink-dim);
   font-size: 1.04rem;
+  overflow-wrap: anywhere;
 }
 
 .player-list {
@@ -1441,6 +1587,8 @@ img {
   .player-hero__copy,
   .player-hero__figure,
   .player-panel,
+  .facts-panel,
+  .faq-panel,
   .agent-analytics-section,
   .contribution-section__panel {
     border-radius: 24px;

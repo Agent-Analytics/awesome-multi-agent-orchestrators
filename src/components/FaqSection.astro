@@ -1,0 +1,27 @@
+---
+import type { FaqItem } from "../lib/faq";
+
+interface Props {
+  faqs: FaqItem[];
+  heading?: string;
+}
+
+const { faqs, heading = "FAQ" } = Astro.props;
+---
+
+{faqs.length > 0 && (
+  <section class="faq-section section reveal" style="--delay:270ms;">
+    <div class="faq-panel">
+      <p class="section-kicker">Questions</p>
+      <h2>{heading}</h2>
+      <dl class="faq-list">
+        {faqs.map((faq) => (
+          <div class="faq-item">
+            <dt>{faq.question}</dt>
+            <dd>{faq.answer}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+)}
