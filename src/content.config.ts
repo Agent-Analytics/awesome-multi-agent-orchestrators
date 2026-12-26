@@ -8,6 +8,8 @@ const news = defineCollection({
     seoTitle: z.string().optional(),
     description: z.string(),
     date: z.coerce.date(),
+    dateModified: z.coerce.date().optional(),
+    updatedDate: z.coerce.date().optional(),
     playerSlug: z.string(),
     sourceName: z.string().optional(),
     sourceUrl: z.string().url().optional(),

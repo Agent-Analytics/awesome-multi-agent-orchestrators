@@ -13,6 +13,7 @@ import {
 } from "../data/orchestrators";
 import githubStars from "../data/github-stars.json";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { organizationJsonLd, websiteJsonLd } from "../lib/jsonld";
 import { getPublishedNewsPosts } from "../lib/news";
 
 const starCountFor = (entry: (typeof orchestrators)[number]) =>
@@ -43,24 +44,28 @@ const newsPosts = await getPublishedNewsPosts();
 const featuredNews = newsPosts[0];
 const secondaryNews = newsPosts.slice(1, 4);
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  name: siteMeta.name,
-  description: siteMeta.description,
-  url: siteMeta.canonicalUrl,
-  mainEntity: {
-    "@type": "ItemList",
-    name: "Open Orchestrators directory",
-    numberOfItems: totalEntries,
-    itemListElement: rankedOrchestrators.map((entry, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: entry.title,
-      url: new URL(`/players/${entry.slug}/`, siteMeta.canonicalUrl).toString()
-    }))
+const jsonLd = [
+  organizationJsonLd(),
+  websiteJsonLd(),
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: siteMeta.name,
+    description: siteMeta.description,
+    url: siteMeta.canonicalUrl,
+    mainEntity: {
+      "@type": "ItemList",
+      name: "Open Orchestrators directory",
+      numberOfItems: totalEntries,
+      itemListElement: rankedOrchestrators.map((entry, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: entry.title,
+        url: new URL(`/players/${entry.slug}/`, siteMeta.canonicalUrl).toString()
+      }))
+    }
   }
-};
+];
 ---
 
 <BaseLayout

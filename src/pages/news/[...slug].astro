@@ -6,7 +6,9 @@ import FaqSection from "../../components/FaqSection.astro";
 import NewsTicker from "../../components/NewsTicker.astro";
 import PlayerOutboundLink from "../../components/PlayerOutboundLink.astro";
 import { siteMeta } from "../../data/orchestrators";
+import { newsDateModified } from "../../lib/dates";
 import { faqPageJsonLd } from "../../lib/faq";
+import { newsBreadcrumbJsonLd } from "../../lib/jsonld";
 import { formatNewsDate, getNewsPlayer, getPublishedNewsPosts } from "../../lib/news";
 import { isPlayerDestinationHref, linkTypeForHref } from "../../lib/player-outbound.mjs";
 
@@ -39,7 +41,7 @@ const newsJsonLd = {
   headline: post.data.title,
   description: post.data.description,
   datePublished: post.data.date.toISOString(),
-  dateModified: "2026-12-25",
+  dateModified: newsDateModified(post.data),
   url: articleUrl,
   mainEntityOfPage: articleUrl,
   articleSection: post.data.category,
@@ -50,7 +52,11 @@ const newsJsonLd = {
   ...(sourceUrl && { isBasedOn: sourceUrl }),
   ...(player && { about: { "@type": "SoftwareApplication", name: player.title } })
 };
-const jsonLd = faqs.length > 0 ? [newsJsonLd, faqPageJsonLd(faqs)] : newsJsonLd;
+const jsonLd = [
+  newsJsonLd,
+  newsBreadcrumbJsonLd({ id: post.id, title: post.data.title }),
+  ...(faqs.length > 0 ? [faqPageJsonLd(faqs)] : [])
+];
 ---
 
 <BaseLayout
