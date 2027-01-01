@@ -73,7 +73,9 @@ export interface OrchestratorEntry {
   rank: number;
   title: string;
   seoTitle?: string;
+  seoDescription?: string;
   seoH1?: string;
+  whoItsFor?: string;
   directAnswer?: string;
   specs?: OrchestratorSpec[];
   faqs?: OrchestratorFaq[];
@@ -2971,8 +2973,12 @@ export const orchestrators: OrchestratorEntry[] = [
     installMethod: "mcp",
     rank: 12,
     title: "Orca",
-    seoTitle: "Orca Orchestrator: Run Coding Agents in Parallel Git Worktrees",
+    seoTitle: "Orca v1.4.329: Agent IDE for parallel coding agents | Open Orchestrators",
+    seoDescription:
+      "Orca v1.4.329 is an agent IDE that runs coding agents in parallel, each in its own git worktree.",
     seoH1: "Orca: agent orchestrator for coding-agent CLIs",
+    whoItsFor:
+      "Who it's for: Developers who run coding-agent CLIs in parallel, each in its own git worktree.",
     directAnswer:
       "Orca is an MIT-licensed desktop app that runs coding-agent CLIs in separate git worktrees. Named CLIs include Claude Code, Codex, Grok, Cursor, GitHub Copilot, and OpenCode. Orchestration is documented as experimental, with supervised Runs, tasks, workers, and decision gates.",
     specs: [

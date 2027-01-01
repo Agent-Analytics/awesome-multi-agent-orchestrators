@@ -80,7 +80,7 @@ const jsonLd = [
 
 <BaseLayout
   title={entry.seoTitle ?? `${entry.title} Multi-Agent Orchestration Profile | Open Orchestrators`}
-  description={`${entry.summary} See where ${entry.title} fits in multi-agent orchestration and how builders can measure project outcomes with Agent Analytics.`}
+  description={entry.seoDescription ?? `${entry.summary} See where ${entry.title} fits in multi-agent orchestration and how builders can measure project outcomes with Agent Analytics.`}
   pathname={profilePath}
   ogImage={sourceScreenshot?.src}
   ogImageAlt={sourceScreenshot?.alt}
@@ -138,6 +138,7 @@ const jsonLd = [
                 <h1 class="player-title">{entry.seoH1 ?? entry.title}</h1>
               </div>
             </div>
+            {entry.whoItsFor && <p class="direct-answer">{entry.whoItsFor}</p>}
             {entry.directAnswer && <p class="direct-answer">{entry.directAnswer}</p>}
             <p class="player-summary">{entry.summary}</p>
             {starLabel && fullStarCountLabel && (
